@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivesh Sakhi — Invest India, Her Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">NS</div>
+      <div class="brand-name">Nivesh Sakhi</div>
+    </div>
+    <div class="nav-links">
+      <a href="#jewellery">Jewellery Box</a>
+      <a href="#street">Shopping Street</a>
+      <a href="#dream">Dream Life</a>
+      <a href="#cart">Your Cart</a>
+      <a href="#closet">Closet to Capital</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ JEWELLERY BOX ============ -->
+<section class="jewel-section" id="jewellery">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>You already own gold. Now make it work.</h2>
+      <p>Every piece in your box has a financial twin. Tap one to see what it means as an investment, not just an heirloom.</p>
+    </div>
+
+    <div class="jewel-picker" id="jewelPicker"></div>
+
+    <div class="jewel-panel" id="jewelPanel">
+      <div class="eyebrow" id="jewelBudgetLabel">₹1,00,000 TO SPEND</div>
+      <div class="jewel-panel-amount" id="jewelBudgetAmount">₹1,00,000</div>
+      <div class="versus">
+        <div class="versus-card" id="jewelLeft"></div>
+        <div class="vs">vs.</div>
+        <div class="versus-card gold-side" id="jewelRight"></div>
+      </div>
+      <div class="jewel-cta" id="jewelCta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOPPING STREET ============ -->
+<section class="street-section" id="street">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The mall you shop in is also a market you can invest in.</h2>
+      <p>Every storefront sits on top of a listed business. Tap a store to see the real brands you shop from — and the actual stocks listed on the NSE/BSE behind them.</p>
+    </div>
+    <div class="street-grid" id="streetGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DREAM LIFE PORTFOLIO ============ -->
+<section class="dream-section" id="dream">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pick what you want. We'll price the monthly cost of getting there.</h2>
+      <p>This isn't a wishlist — it's a plan with a number attached.</p>
+    </div>
+
+    <div class="dream-grid" id="dreamGrid"></div>
+
+    <div class="dream-panel" id="dreamPanel">
+      <div class="dream-panel-grid">
+        <div>
+          <div class="eyebrow" id="dreamGoalTitle">GOAL</div>
+          <div class="goal-inputs" style="margin-top:12px;">
+            <div class="field">
+              <label style="color:var(--gold-deep);">Goal amount (₹)</label>
+              <input type="number" id="dreamAmountInput" step="10000" style="color:var(--plum);background:var(--pink-50);border-color:var(--line);">
+            </div>
+            <div class="field">
+              <label style="color:var(--gold-deep);">Time (years)</label>
+              <input type="number" id="dreamYearsInput" min="1" max="30" style="color:var(--plum);background:var(--pink-50);border-color:var(--line);">
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <div class="dream-calc-line"><span>Goal</span><b id="dreamCalcGoal">—</b></div>
+            <div class="dream-calc-line"><span>Time</span><b id="dreamCalcTime">—</b></div>
+            <div class="dream-calc-line"><span>Assumed return</span><b>12% p.a.</b></div>
+          </div>
+          <div class="route-buttons" style="margin-top:20px;" id="dreamButtons"></div>
+        </div>
+        <div class="dream-result-box">
+          <div class="small result-label">YOUR ESTIMATED MONTHLY INVESTMENT</div>
+          <div class="amount" id="dreamMonthly">₹0</div>
+          <div class="small" id="dreamSuggestion" style="margin-top:14px;">Pick a goal to see your route.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOPPING CART PORTFOLIO ============ -->
+<section class="cart-section" id="cart">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What's usually in your cart?</h2>
+      <p>Select the categories you actually spend on. We'll map them to the industries behind them.</p>
+    </div>
+
+    <div class="cart-layout">
+      <div class="cart-options" id="cartOptions"></div>
+
+      <div class="cart-preview">
+        <h3>Your Shopping Cart Portfolio</h3>
+        <div id="cartRows" class="cart-rows"><div class="cart-empty">Select a category to build your portfolio →</div></div>
+
+        <div class="spend-box">
+          <label>Roughly, how much do these categories cost you monthly (₹)?</label>
+          <input type="number" id="cartSpendInput" placeholder="e.g. 32000" step="500">
+          <div class="spend-result" id="cartSpendResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSET TO CAPITAL (SIGNATURE) ============ -->
+<section class="closet-section" id="closet">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your closet, mapped to the market.</h2>
+      <p>Every object you reach for each morning sits on top of a real, investable industry. Tap anything on the rail to open its financial world.</p>
+    </div>
+
+    <div class="closet-frame">
+      <div class="closet-rail"></div>
+      <div class="wardrobe" id="wardrobe"></div>
+    </div>
+
+    <div class="closet-detail" id="closetDetail">
+      <div class="closet-detail-head">
+        <div>
+          <h3 id="closetDetailTitle">—</h3>
+          <p class="tagline" id="closetDetailTagline">—</p>
+        </div>
+      </div>
+      <p id="closetDetailBody"></p>
+
+      <div class="closet-flow" id="closetFlow"></div>
+
+      <div class="route-buttons" id="closetDetailButtons" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">NS</div>
+      <div class="brand-name">Nivesh Sakhi</div>
+    </div>
+    <p>Every number on this page is illustrative, built on a 12% p.a. long-term assumption to make the maths visible — not a guarantee, a recommendation, or personalised financial advice. Please read scheme documents and speak with a licensed advisor before investing.</p>
+    <p class="fine">© 2026 Nivesh Sakhi. Company and sector examples are shown for education only.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">Title</h3>
+    <p id="modalBody">Body</p>
+    <div class="closet-companies" id="modalTags"></div>
+    <button class="btn btn-outline modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="goldModalBackdrop">
+  <div class="modal gold-modal">
+    <span class="eyebrow" style="color:var(--yellow-200);">Ways to hold gold, digitally</span>
+    <h3 style="color:#fff;margin-top:8px;">Skip the locker. Still own the gold.</h3>
+    <div class="gold-modal-list" id="goldModalList"></div>
+    <button class="btn btn-gold modal-close" id="goldModalClose">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="silverModalBackdrop">
+  <div class="modal gold-modal">
+    <span class="eyebrow" style="color:var(--yellow-200);">Ways to hold silver, digitally</span>
+    <h3 style="color:#fff;margin-top:8px;">Beyond the jewellery box.</h3>
+    <div class="gold-modal-list" id="silverModalList"></div>
+    <button class="btn btn-gold modal-close" id="silverModalClose">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="diamondModalBackdrop">
+  <div class="modal gold-modal">
+    <span class="eyebrow" style="color:var(--yellow-200);">Ways to invest in diamonds</span>
+    <h3 style="color:#fff;margin-top:8px;">Own the sparkle, not just the stone.</h3>
+    <div class="gold-modal-list" id="diamondModalList"></div>
+    <button class="btn btn-gold modal-close" id="diamondModalClose">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="storeModalBackdrop">
+  <div class="modal gold-modal store-modal">
+    <span class="eyebrow" id="storeModalEyebrow" style="color:var(--yellow-200);">Category</span>
+    <h3 style="color:#fff;margin-top:8px;" id="storeModalTitle">Store</h3>
+    <div class="store-modal-col-title">Brand → Listed stock (NSE / BSE)</div>
+    <div class="pair-list" id="storeModalPairs"></div>
+    <button class="btn btn-gold modal-close" id="storeModalClose">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
